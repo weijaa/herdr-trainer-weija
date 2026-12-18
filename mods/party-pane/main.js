@@ -1,3 +1,4 @@
+// Modified from Herdr's shipped "company-pane" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: each pane's header as a battle status box (name, condition, HP).
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";

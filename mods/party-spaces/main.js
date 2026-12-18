@@ -1,3 +1,4 @@
+// Modified from Herdr's shipped "company-spaces" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: spaces as storage boxes. Click to switch, right-click for the space menu.
 import { View, div, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";

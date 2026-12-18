@@ -1,3 +1,4 @@
+// Modified from Herdr's shipped "company-brand" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: the sidebar's title bar (props.footer: its menu box at the bottom).
 import { View, div, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";

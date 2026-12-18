@@ -1,3 +1,4 @@
+// Modified from Herdr's shipped "toast" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: notifications as a game message window. Party moments ("⟦win⟧…",
 // "⟦alert⟧…", "⟦go⟧…", "⟦faint⟧…" from party-agents) each get their own animation.
 import { View, div, image } from "gpui-kit";

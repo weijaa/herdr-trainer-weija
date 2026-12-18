@@ -1,3 +1,4 @@
+// Modified from Herdr's shipped "files" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ copy of the shipped "files" mod: preview text can be selected and copied
 // (click focuses it so Ctrl+C works), a 複製 button copies the selection or whole file,
 // right-click on a row copies its path.

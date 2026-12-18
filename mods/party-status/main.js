@@ -1,3 +1,4 @@
+// Modified from Herdr's shipped "company-status" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: the status row as a game message bar.
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";

@@ -1,3 +1,4 @@
+// Modified from Herdr's shipped "company-tabs" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: the tab bar as a row of move buttons. Click to pick, double-click to
 // rename, right-click for the tab menu, wheel to step through them.
 import { View, div, svg, image } from "gpui-kit";

@@ -1,3 +1,4 @@
+// Modified from Herdr's shipped "company-agents" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: agents as a party screen. Each agent is a party card with a bobbing
 // capsule, its battle condition and an HP bar (what is left of its context window).
 import { View, div, image, svg } from "gpui-kit";

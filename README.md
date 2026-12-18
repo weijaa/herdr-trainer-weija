@@ -5,7 +5,7 @@ Your coding agents are party members: each session gets its own pixel
 creature, an HP bar for the context it has left, and little animations when
 it starts, finishes, needs you, or closes.
 
-All creatures and the party capsule are original art. This project is not
+All creatures and the party orb are original art. This project is not
 affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company,
 OpenAI or Anthropic.
 
@@ -55,3 +55,4 @@ The status bar's MUSIC / SWITCH / HOTKEYS buttons open Herdr's shipped
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+The Lucide / Feather icons in `mods/party-files` are under their own licenses, see [LICENSE-Lucide.txt](LICENSE-Lucide.txt).

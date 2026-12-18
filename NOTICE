@@ -5,15 +5,21 @@ This project contains Derivative Works of Herdr, licensed under the
 Apache License, Version 2.0:
 
 - layouts/party-hq.json is based on Herdr's shipped "pixel-hq" layout.
-- mods/party-brand, party-spaces, party-tabs, party-pane, party-status and
-  party-toast are based on the mods that layout ships with (company-brand,
-  company-spaces, company-tabs, company-pane, company-status and toast),
-  restyled as a party screen.
+- mods/party-agents, party-brand, party-spaces, party-tabs, party-pane,
+  party-status and party-toast are based on Herdr's shipped mods
+  (company-agents, company-brand, company-spaces, company-tabs, company-pane,
+  company-status and toast), restyled as a party screen. Each modified
+  main.js says so in its first line.
 - mods/party-files is a copy of Herdr's shipped "files" mod, changed so that
   preview text can be copied (focus on click, a copy button, and copy path on
   right-click).
 - Several SVG icons (window buttons, pane buttons, sidebar icons, file tree
   icons) are copied from those shipped mods unchanged.
 
-The creature sprites, the party capsule, party-agents, party-recruit and the
-party-hq theme are original to this project.
+The creature sprites, the party orb (mods/party-agents/orb.svg), party-recruit,
+kit.js, tools/sprites.js and the party-hq theme are original to this project.
+
+Third-party icons:
+- mods/party-files/chevron-down.svg, chevron-right.svg and folder.svg are
+  Lucide icons (ISC; the two chevrons also Feather, MIT), shipped with Herdr.
+  See LICENSE-Lucide.txt.

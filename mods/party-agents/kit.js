@@ -17,25 +17,13 @@ export const P = {
 
 // A capsule ball: red top, cream bottom, dark band and a round button.
 export function ball(size, { dim = false } = {}) {
-  // Original "party capsule": a rounded square, red lid over a cream base,
-  // with a small yellow gem latch in the middle.
-  const edge = size >= 20 ? 2 : 1;
-  const inner = size - edge * 2;
-  const band = Math.max(2, Math.round(size / 9));
-  const gem = Math.max(4, Math.round(size * 0.34));
-  return div().relative().flex_none().size(size).rounded(Math.round(size * 0.3)).overflow_hidden().bg(P.ink)
-    .when(dim, (el) => el.opacity(0.4))
-    .child(div().absolute().left(edge).top(edge).size(inner).rounded(Math.round(inner * 0.26)).overflow_hidden()
-      .child(div().absolute().left(0).right(0).top(0).h(inner * 0.46).bg(P.red))
-      .child(div().absolute().left(0).right(0).bottom(0).h(inner * 0.54).bg(P.cream))
-      .child(div().absolute().left(0).right(0).top(inner * 0.46 - band / 2).h(band).bg(P.ink))
-      .child(div().absolute().left(Math.max(1, inner * 0.14)).top(Math.max(1, inner * 0.1)).w(Math.max(2, inner * 0.22)).h(Math.max(1, inner * 0.1)).rounded(2).bg("#ffffff66")))
-    .child(div().absolute().left(size / 2 - gem / 2).top(size * 0.46 - gem / 2 + edge * 0.5).size(gem).rounded(Math.max(1, Math.round(gem * 0.25))).bg(P.ink)
-      .child(div().absolute().left(edge).top(edge).size(gem - edge * 2).rounded(Math.max(1, Math.round(gem * 0.2))).bg(P.yellow)));
+  // Original "party orb" (mods/party-agents/orb.svg): a round orb, red over cream,
+  // with a square yellow gem latch (not a round button) and a small shine.
+  return image("mods/party-agents/orb.svg").flex_none().size(size).when(dim, (el) => el.opacity(0.4));
 }
 
 // Each agent program has its own partner creature (original pixel art in
-// mods/party-agents/creatures/); anything else gets the party capsule.
+// mods/party-agents/creatures/); anything else gets the party orb.
 // Each family has a pool; every agent session (terminal) gets its own member,
 // kept in shared "party.creatures" ({ address: creature }) so it stays across restarts.
 const FAMILIES = [
