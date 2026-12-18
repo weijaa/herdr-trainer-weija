@@ -1,0 +1,19 @@
+訓練家 weija — a Herdr layout
+Copyright 2026 weija
+
+This project contains Derivative Works of Herdr, licensed under the
+Apache License, Version 2.0:
+
+- layouts/party-hq.json is based on Herdr's shipped "pixel-hq" layout.
+- mods/party-brand, party-spaces, party-tabs, party-pane, party-status and
+  party-toast are based on the mods that layout ships with (company-brand,
+  company-spaces, company-tabs, company-pane, company-status and toast),
+  restyled as a party screen.
+- mods/party-files is a copy of Herdr's shipped "files" mod, changed so that
+  preview text can be copied (focus on click, a copy button, and copy path on
+  right-click).
+- Several SVG icons (window buttons, pane buttons, sidebar icons, file tree
+  icons) are copied from those shipped mods unchanged.
+
+The creature sprites, the party capsule, party-agents, party-recruit and the
+party-hq theme are original to this project.

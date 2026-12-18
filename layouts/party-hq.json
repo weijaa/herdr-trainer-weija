@@ -1,0 +1,226 @@
+{
+  "id": "root",
+  "type": "row",
+  "title": "訓練家 weija",
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "content": {
+            "mod": "party-brand"
+          },
+          "size": {
+            "px": 54
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "party-spaces"
+              },
+              "size": {
+                "px": 132
+              },
+              "min": 90
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "party-agents"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            }
+          ]
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "party-brand",
+            "props": {
+              "footer": true
+            }
+          },
+          "size": {
+            "px": 70
+          }
+        }
+      ],
+      "size": {
+        "px": 284
+      },
+      "min": 44,
+      "max": 480,
+      "background": "chrome",
+      "border": {
+        "width": 2,
+        "color": "#0d2244"
+      },
+      "radius": 0,
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "content": {
+            "mod": "party-tabs"
+          },
+          "size": {
+            "px": 46
+          },
+          "background": "chrome",
+          "border": {
+            "width": 2,
+            "color": "#0d2244"
+          },
+          "radius": 0,
+          "window_drag": true
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "header": {
+                    "content": {
+                      "mod": "party-pane"
+                    },
+                    "reveal": "always",
+                    "height": 40,
+                    "position": "top"
+                  },
+                  "background": "#1a2132",
+                  "border": {
+                    "width": 2,
+                    "color": "#0d2244"
+                  },
+                  "focus": {
+                    "width": 2,
+                    "color": "#f8d030"
+                  },
+                  "radius": 0,
+                  "gap": 8,
+                  "lone": true
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "party-files"
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes"
+                      }
+                    }
+                  ],
+                  "active": "files"
+                }
+              ],
+              "size": {
+                "px": 368
+              },
+              "min": 280,
+              "max": 900,
+              "hidden": true
+            }
+          ],
+          "padding": 8,
+          "gap": 8
+        },
+        {
+          "id": "status",
+          "type": "block",
+          "content": {
+            "mod": "party-status"
+          },
+          "size": {
+            "px": 34
+          },
+          "background": "chrome",
+          "border": {
+            "width": 2,
+            "color": "#0d2244"
+          },
+          "radius": 0
+        }
+      ],
+      "gap": 8,
+      "resizable": false
+    }
+  ],
+  "background": "#163563",
+  "padding": 8,
+  "theme": "party-hq",
+  "colors": {
+    "accent": "#f8d030",
+    "accent_foreground": "#14203c",
+    "chrome": "#1f4c8a",
+    "canvas": "#163563",
+    "background": "#1a2132",
+    "surface": "#2a5fa6",
+    "raised": "#3a74c0",
+    "popover": "#1f4c8a",
+    "border": "#0d224499",
+    "hover": "#ffffff14",
+    "selected": "#ffffff22",
+    "muted": "#c8d6ee",
+    "dim": "#8fa6cc",
+    "working": "#58c8f0",
+    "blocked": "#f05038",
+    "done": "#58d068",
+    "idle": "#a0acc4"
+  },
+  "terminal_padding": [
+    16,
+    14
+  ],
+  "terminal_opacity": 1,
+  "gap": 8,
+  "divider": {
+    "width": 0,
+    "color": "#00000000"
+  },
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "toast": "party-toast"
+}
