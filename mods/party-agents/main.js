@@ -1,6 +1,6 @@
 // Modified from Herdr's shipped "company-agents" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: agents as a party screen. Each agent is a party card with a bobbing
-// capsule, its battle condition and an HP bar (what is left of its context window).
+// partner, its battle condition and an HP bar (what is left of its context window).
 import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { agents, terminals, spaces, run, shared, setShared, appHome, readTextFile, theme, hc, checking, window, notify, openOverlay } from "herdr";
@@ -59,12 +59,12 @@ export default class PartyAgents extends View {
 
   icon(a, size) {
     const prog = a.program;
-    // Claude and Codex have their own partner creature; others keep the capsule and program badge.
+    // Claude and Codex have their own partner creature; others get the egg and a program badge.
     if (creatureOf(prog, a.app)) return div().flex_none().size(size + 6).flex().items_center().justify_center().child(partner(prog, a.app, size + 6, {}, a.address, shared("party.creatures")));
     const glyph = prog?.icon
       ? (prog.tint ? svg(prog.icon).size(size - 10).text_color(P.ink) : image(prog.icon).size(size - 10))
       : null;
-    // The capsule, with the program's mark on a cream badge in its corner.
+    // The egg, with the program's mark on a cream badge in its corner.
     return div().relative().flex_none().size(size + 6)
       .child(div().absolute().left(0).top(0).child(ball(size)))
       .when(Boolean(glyph), (el) => el.child(div().absolute().right(0).bottom(0).size(16).rounded_full().bg(P.cream)

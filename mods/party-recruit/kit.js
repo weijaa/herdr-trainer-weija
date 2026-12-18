@@ -15,15 +15,13 @@ export const P = {
   box: "#f8f8f0", boxEdge: "#33466e", boxInner: "#a8bce0", boxText: "#283048",
 };
 
-// A capsule ball: red top, cream bottom, dark band and a round button.
+// The party egg (egg.svg, drawn by tools/sprites.js): cream with orange and blue spots.
 export function ball(size, { dim = false } = {}) {
-  // Original "party orb" (mods/party-agents/orb.svg): a round orb, red over cream,
-  // with a square yellow gem latch (not a round button) and a small shine.
-  return image("mods/party-agents/orb.svg").flex_none().size(size).when(dim, (el) => el.opacity(0.4));
+  return image("mods/party-agents/egg.svg").flex_none().size(size).when(dim, (el) => el.opacity(0.4));
 }
 
 // Each agent program has its own partner creature (original pixel art in
-// mods/party-agents/creatures/); anything else gets the party orb.
+// mods/party-agents/creatures/); anything else gets the party egg.
 // Each family has a pool; every agent session (terminal) gets its own member,
 // kept in shared "party.creatures" ({ address: creature }) so it stays across restarts.
 const FAMILIES = [
@@ -158,7 +156,7 @@ export function fxToast(kind, name, space, icon) {
     win: { title: `${name} 完成任務！`, body: `${space} · 獲得了經驗值！`, level: "success" },
     alert: { title: `${name} 需要你下指令！`, body: `${space} · 快回去看看`, level: "warning" },
     go: { title: `去吧！${name}！`, body: `${space} · 加入了隊伍`, level: "info" },
-    faint: { title: `${name} 回到球裡了`, body: `${space} · 辛苦了`, level: "info" },
+    faint: { title: `${name} 回去休息了`, body: `${space} · 辛苦了`, level: "info" },
   }[kind];
   return { ...t, title: `⟦${kind}⟧${t.title}`, timeout: kind === "go" || kind === "faint" ? 3000 : 5000, ...(icon ? { icon } : {}) };
 }

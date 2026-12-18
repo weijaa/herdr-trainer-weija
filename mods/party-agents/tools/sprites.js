@@ -1,5 +1,5 @@
 // Draws the party creatures as 16x16 pixel SVGs into ../creatures/.
-// Run:  node mods/party-agents/tools/sprites.js   (from the herdr-app folder; any cwd works)
+// Run:  node mods/party-agents/tools/sprites.js   (any cwd; also redraws ../egg.svg)
 // SHAPES: one string per row, one letter per pixel. "." is empty; K outline, M body,
 //   L light, S shade, C belly, W/E eye white/black, P blush, A/B accents.
 // CREATURES: name -> [shape, colors]. Names must match FAMILIES in ../kit.js.
@@ -55,3 +55,18 @@ for (const [name, [shape, pal]] of Object.entries(CREATURES)) {
   }));
   fs.writeFileSync(`${out}/${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges">${rects}</svg>\n`);
 }
+
+// The party egg (../egg.svg): stands in for anything without a creature
+// (empty slots, plain shells, the faint toast). Cream with orange and blue spots.
+const EGG = [
+  "................", "......KKKK......", ".....KCCCCK.....", "....KCWCCCCK....",
+  "....KCWCCOCK....", "...KCCCCOOCCK...", "...KCCCCCCCCK...", "..KCBBCCCCCCCK..",
+  "..KCBBCCCCCOCK..", "..KCCCCCCCOOCK..", "..KCCCCOCCCCCK..", "..KSCCCOOCCCSK..",
+  "...KSCCCCCCSK...", "....KSSSSSSK....", ".....KKKKKK.....", "................",
+];
+const EGG_COLORS = { K: "#14203c", C: "#fbf6e6", S: "#e6d6b8", W: "#ffffff", O: "#f08a3c", B: "#62a4ee" };
+let egg = "";
+EGG.forEach((row, y) => [...row].forEach((ch, x) => {
+  if (EGG_COLORS[ch]) egg += `<rect x="${x}" y="${y}" width="1" height="1" fill="${EGG_COLORS[ch]}"/>`;
+}));
+fs.writeFileSync(path.join(__dirname, "..", "egg.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges">${egg}</svg>\n`);

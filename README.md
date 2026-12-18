@@ -5,7 +5,11 @@ Your coding agents are party members: each session gets its own pixel
 creature, an HP bar for the context it has left, and little animations when
 it starts, finishes, needs you, or closes.
 
-All creatures and the party orb are original art. This project is not
+![訓練家 weija](preview.png)
+
+To have an agent build it from scratch instead, see [RECIPE.md](RECIPE.md).
+
+All creatures and the party egg are original art. This project is not
 affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company,
 OpenAI or Anthropic.
 
@@ -47,7 +51,7 @@ The status bar's MUSIC / SWITCH / HOTKEYS buttons open Herdr's shipped
 - **Trainer avatar**: the pixel head next to the title is `mods/party-brand/avatar.svg`,
   drawn by `mods/party-brand/tools/trainer.js` (run it with node after editing `ROWS`).
   It is set by the `avatar` prop on the top `party-brand` block in the layout;
-  remove the prop to show the orb instead.
+  remove the prop to show the egg instead.
 - **Creatures**: edit `SHAPES` (16×16 letter grids) or `CREATURES` (colors) in
   `mods/party-agents/tools/sprites.js`, then run
   `node mods/party-agents/tools/sprites.js`. New creature names also go in
