@@ -16,7 +16,8 @@ Apache License, Version 2.0:
 - Several SVG icons (window buttons, pane buttons, sidebar icons, file tree
   icons) are copied from those shipped mods unchanged.
 
-The creature sprites, the party orb (mods/party-agents/orb.svg), party-recruit,
+The creature sprites, the party orb (mods/party-agents/orb.svg), the trainer
+avatar (mods/party-brand/avatar.svg and tools/trainer.js), party-recruit,
 kit.js, tools/sprites.js and the party-hq theme are original to this project.
 
 Third-party icons:

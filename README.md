@@ -44,6 +44,10 @@ The status bar's MUSIC / SWITCH / HOTKEYS buttons open Herdr's shipped
 
 - **Rename yourself**: change `"title"` in `layouts/party-hq.json`, and the
   `訓練家 weija` text in `mods/party-brand/main.js` and `mods/party-status/main.js`.
+- **Trainer avatar**: the pixel head next to the title is `mods/party-brand/avatar.svg`,
+  drawn by `mods/party-brand/tools/trainer.js` (run it with node after editing `ROWS`).
+  It is set by the `avatar` prop on the top `party-brand` block in the layout;
+  remove the prop to show the orb instead.
 - **Creatures**: edit `SHAPES` (16×16 letter grids) or `CREATURES` (colors) in
   `mods/party-agents/tools/sprites.js`, then run
   `node mods/party-agents/tools/sprites.js`. New creature names also go in

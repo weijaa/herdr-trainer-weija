@@ -11,7 +11,10 @@
           "id": "brand",
           "type": "block",
           "content": {
-            "mod": "party-brand"
+            "mod": "party-brand",
+            "props": {
+              "avatar": "mods/party-brand/avatar.svg"
+            }
           },
           "size": {
             "px": 54

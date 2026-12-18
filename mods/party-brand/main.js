@@ -1,6 +1,6 @@
 // Modified from Herdr's shipped "company-brand" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ: the sidebar's title bar (props.footer: its menu box at the bottom).
-import { View, div, svg } from "gpui-kit";
+import { View, div, svg, image } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { theme, run, props, window, shared, setShared, updates, layout, notify } from "herdr";
 import { MONO, P, ball, textBox, find } from "./kit.js";
@@ -51,7 +51,7 @@ export default class PartyBrand extends View {
       .when(!collapsed, (el) => el.child(h_flex().id("brand").flex_1().min_w(0).gap(9).items_center().cursor_pointer()
         .tooltip("訓練家 weija：點一下測試通知")
         .on_click(() => notify({ title: "訓練家 weija", body: "野生的通知跳出來了！", level: "success" }))
-        .child(ball(30))
+        .child(props()?.avatar ? image(props().avatar).flex_none().size(30) : ball(30))
         .child(v_flex().min_w(0)
           .child(div().font_family(MONO).font_bold().text_size(14).text_color("#ffffff").child("訓練家 weija"))
           .child(div().font_family(MONO).font_bold().text_size(9).text_color(P.yellow).child("AGENT TRAINER")))))
