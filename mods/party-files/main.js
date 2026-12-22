@@ -1,11 +1,11 @@
 // Modified from Herdr's shipped "files" mod (Apache-2.0); changed for the 訓練家 weija layout. See NOTICE.
 // Party HQ copy of the shipped "files" mod: preview text can be selected and copied
 // (click focuses it so Ctrl+C works), a 複製 button copies the selection or whole file,
-// right-click on a row copies its path.
+// right-click on a row copies its path, .html and .md rows open in the browser, folders open in VS Code.
 // A lazy file browser for the focused pane's folder, with bounded read-only previews.
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, Editor, EditorState } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, props } from "herdr";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, appHome, theme, settings, window, props } from "herdr";
 
 // The panels share data in one VM, but their host tasks belong to separate copies.
 const scans = globalThis[Symbol.for("herdr.repoStatus.v2")] ??= new Map();
@@ -61,6 +61,7 @@ const key = () => JSON.stringify(location());
 const under = (root, path) => `${root.endsWith("/") ? root : root + "/"}${path}`;
 const LANG = { ts: "js", tsx: "js", mts: "js", cts: "js", jsx: "js", mjs: "js", toml: "yaml", jsonc: "json", svelte: "html", vue: "html" };
 const PER_FOLDER = 500, TOTAL = 5000;
+const WEB = /\.(html?|md|markdown)$/i, MARKDOWN = /\.(md|markdown)$/i;
 
 async function directory(path, on) {
   const windowsDirectory = async () => {
@@ -259,6 +260,30 @@ export default class Files extends View {
     cx.spawn(async cx => { await cx.sleep(1500); if (this.toastId === id) { this.toast = null; cx.notify(); } });
   }
 
+  // Local Windows only: open a file with its default app (browser for .html; .md is rendered to HTML first) or a folder in VS Code.
+  launch(kind, full, cx) {
+    if (this.on) { this.flash("遠端機器不支援", cx); return; }
+    const win = window()?.platform === "windows", p = win ? full.replace(/\//g, "\\") : full;
+    const [cmd, args] = kind === "open" && MARKDOWN.test(p)
+      ? ["node", [`${appHome()}/mods/party-files/tools/md2html.js`, p]]
+      : kind === "code"
+      ? (win ? ["cmd", ["/d", "/c", "code", p]] : ["code", [p]])
+      : (win ? ["cmd", ["/d", "/c", "start", "", p]] : [window()?.platform === "macos" ? "open" : "xdg-open", [p]]);
+    cx.spawn(async cx => {
+      try {
+        const r = await exec(cmd, args, { timeout: 15000 });
+        this.flash(r.code === 0 ? (kind === "code" ? "已用 VS Code 開啟" : "已用瀏覽器開啟") : "開啟失敗", cx);
+      } catch { this.flash("開啟失敗", cx); }
+    });
+  }
+
+  action(id, label, tip, onClick, t) {
+    return div().id(id).flex_none().px(5).rounded(5).cursor_pointer().text_size(10.5).text_color(t.dim)
+      .hover(s => s.bg(t.border).text_color(t.foreground)).tooltip(tip)
+      .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
+      .on_click((e, cx) => { cx.stop_propagation(); onClick(cx); }).child(label);
+  }
+
   copyPreview(cx) {
     if (!this.code) return;
     const all = this.code.value(), r = this.code.selected_range();
@@ -279,6 +304,8 @@ export default class Files extends View {
         .child(entry.dir ? svg(`mods/party-files/chevron-${open ? "down" : "right"}.svg`).size(12).flex_none().text_color(t.dim) : div().w(12).flex_none())
         .child(svg(`mods/party-files/${entry.dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(t.muted))
         .child(div().flex_1().min_w(0).truncate().child(entry.name))
+        .when(!this.on && !entry.dir && WEB.test(entry.name), el => el.child(this.action(`web-${path}`, "瀏覽器", "用預設瀏覽器開啟", cx => this.launch("open", under(this.root, path), cx), t)))
+        .when(!this.on && entry.dir, el => el.child(this.action(`code-${path}`, "VS Code", "用 VS Code 開這個資料夾", cx => this.launch("code", under(this.root, path), cx), t)))
         .when(Boolean(mark), el => el.child(div().text_size(11).text_color(mark === "A" ? t.ansi2 : mark === "D" || mark === "U" ? t.ansi1 : t.blocked).child(mark))));
       if (entry.dir && open) this.rows(path, depth + 1, out, t);
     }
@@ -299,6 +326,8 @@ export default class Files extends View {
         .when(Boolean(this.file), el => el.child(div().id("files-back").w(20).cursor_pointer().text_color(t.muted).on_click((_e, cx) => { this.show(null); cx.notify(); }).child("←")))
         .child((bare ? div().font_medium() : div().font_semibold()).child("Files"))
         .child(div().flex_1().min_w(0).truncate().text_right().text_size(bare ? 12.5 : 12).text_color(this.toast ? t.ansi2 : t.dim).child(this.toast ?? this.file ?? this.root?.split(/[\\/]/).pop() ?? ""))
+        .when(!this.file && !this.on && Boolean(this.root), el => el.child(this.action("files-code-root", "VS Code", "用 VS Code 開目前資料夾", cx => this.launch("code", this.root, cx), t)))
+        .when(Boolean(this.file) && !this.on && WEB.test(this.file ?? ""), el => el.child(this.action("files-web", "瀏覽器", "用預設瀏覽器開啟", cx => this.launch("open", under(this.root, this.file), cx), t)))
         .when(Boolean(this.code), el => el.child(div().id("files-copy").flex_none().px(8).py(2).rounded(6).cursor_pointer().text_size(11.5).font_semibold()
           .bg(t.hover).hover(s => s.bg(t.border)).tooltip("複製選取的文字；沒選就複製整個檔案")
           .on_click((_e, cx) => this.copyPreview(cx)).child("複製"))))

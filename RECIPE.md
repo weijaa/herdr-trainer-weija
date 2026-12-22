@@ -59,7 +59,7 @@ party pieces is JetBrains Mono, bold, with Traditional Chinese labels.
   (a file tree with a read-only preview) and Herdr's CHANGES.
 - **Status bar (34px).** A cream message bar: 訓練家 weija in red, 本機 or
   `@machine`, the branch, 夥伴 N, and four counts as chips ATK / !! / WIN /
-  SLP, then MUSIC, SWITCH, HOTKEYS and COMMANDS buttons.
+  SLP, then MUSIC, SWITCH, HOTKEYS, COMMANDS and OFFICE buttons.
 
 **Theme `party-hq`:** background `#1a2132`, foreground `#e6edf7`, selection
 `#3d5a8a`, cursor `#f8d030`, a bright 16-color ANSI set.
@@ -106,7 +106,13 @@ purple ghost). Anything else gets a cream pixel egg with orange and blue spots.
   panel, which is remembered per space.
 - **FILES.** Click a folder to open it, a file to preview it. Click the
   preview, select text and press Ctrl+C to copy; the 複製 button copies the
-  selection or the whole file; right-click a row to copy its full path.
+  selection or the whole file; right-click a row to copy its full path. In local spaces, `.html` and `.md`
+  files have a 瀏覽器 button (`.md` is first rendered to a temporary HTML page)
+  and folders a VS Code button.
+- **Office.** OFFICE opens a draggable window (640px wide) showing the agents
+  of all spaces in a pixel office: working ones sit at desks with a typing
+  monitor, blocked ones shake under a "!", idle and done ones wander the
+  lounge. Clicking one focuses it and closes the window.
 - **Sidebar collapse.** Below 160px the title bar shows only an egg (click to
   expand), boxes become letter tiles and the footer becomes two icons.
 - Clicking the title sends a test toast 野生的通知跳出來了！.
@@ -153,11 +159,14 @@ root row
 - **party-pane**: `panes()`, `run("pane.split" | "pane.zoom" | "pane.close" | "pane.focus")`.
 - **party-status**: opens Herdr's `company-music`, `company-switcher`,
   `company-hotkeys` and `app.palette`.
+- **party-office** (window): `agents()`, `spaces()`, `run("pane.focus" |
+  "agent.focus")`; movement is native `transition` and `loop`.
 - **party-toast**: reads the `⟦win|alert|go|faint⟧` prefix party-agents puts
   in the toast title; `mod.json` has `"overlay": { "frame": "none" }`.
 - **party-files**: Herdr's `files` mod plus copy: runs `git status` and lists
   folders (PowerShell on Windows, `sh` elsewhere), reads files with
-  `readTextFile` for the preview.
+  `readTextFile` for the preview. The browser and VS Code buttons start the
+  default app, `tools/md2html.js` (node) or `code`.
 - **Art**: `mods/party-agents/creatures/*.svg` and `egg.svg` from
   `tools/sprites.js` (letter grids + palettes); `mods/party-brand/avatar.svg`
   from `tools/trainer.js`. Small icons in party-brand, party-pane and
@@ -188,7 +197,7 @@ folder and reads files there for the preview.
 
 ## Done when
 
-- `herdr-app check mods/<name>` passes for all nine party-* mods and
+- `herdr-app check mods/<name>` passes for all ten party-* mods and
   `layout.switch {"name":"party-hq"}` shows the layout with no errors in
   `herdr-app status`.
 - Opening Claude Code and Codex in one space shows two cards with different

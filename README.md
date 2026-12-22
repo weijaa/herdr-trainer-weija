@@ -25,7 +25,8 @@ OpenAI or Anthropic.
 | `party-pane` | Each pane's header as a battle status box (name, condition, HP) |
 | `party-status` | Bottom message bar with ATK / !! / WIN / SLP counts |
 | `party-toast` | Notifications as a game message window, with win / alert / go / faint animations |
-| `party-files` | The FILES panel: select text in a preview and press Ctrl+C, a 複製 button, right-click a row to copy its path |
+| `party-office` | The OFFICE button (bottom right): a floating window where every agent works at a desk, waves for help or wanders the lounge; click one to jump to it |
+| `party-files` | The FILES panel: select text in a preview and press Ctrl+C, a 複製 button, right-click a row to copy its path; open `.html` and `.md` files in the browser (`.md` needs `node`) and folders in VS Code (local spaces only) |
 
 Conditions: **ATK** working, **!!** waiting for you, **WIN** done, **SLP** idle.
 

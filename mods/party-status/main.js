@@ -2,7 +2,7 @@
 // Party HQ: the status row as a game message bar.
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, panes, agents, focused, run, theme, window, setBadge } from "herdr";
+import { spaces, panes, agents, focused, run, theme, window, setBadge, openOverlay } from "herdr";
 import { MONO, P, COND } from "./kit.js";
 
 export default class PartyStatus extends View {
@@ -39,6 +39,7 @@ export default class PartyStatus extends View {
         .child(btn("btn-music", "MUSIC", "音樂盒", () => run("mod.open", { name: "company-music" })))
         .child(btn("btn-switcher", "SWITCH", "切換", () => run("mod.open", { name: "company-switcher" })))
         .child(btn("btn-hotkeys", "HOTKEYS", "快捷鍵", () => run("mod.open", { name: "company-hotkeys" })))
-        .child(btn("btn-palette", "COMMANDS", "指令面板", () => run("app.palette"))));
+        .child(btn("btn-palette", "COMMANDS", "指令面板", () => run("app.palette")))
+        .child(btn("btn-office", "OFFICE", "看夥伴們在辦公室做什麼", () => openOverlay({ mod: "party-office", kind: "window", key: "party-office", width: 642 }))));
   }
 }
