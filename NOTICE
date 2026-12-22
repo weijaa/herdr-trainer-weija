@@ -13,6 +13,8 @@ Apache License, Version 2.0:
 - mods/party-files is a copy of Herdr's shipped "files" mod, changed so that
   preview text can be copied (focus on click, a copy button, and copy path on
   right-click).
+- mods/party-changes is a copy of Herdr's shipped "changes" mod, with a picker
+  for git repos in the folders below the focused one.
 - Several SVG icons (window buttons, pane buttons, sidebar icons, file tree
   icons) are copied from those shipped mods unchanged.
 
